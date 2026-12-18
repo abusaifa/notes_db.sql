@@ -1,0 +1,23 @@
+<h1>My Notes</h1>
+
+<input type="text" placeholder="Title" [(ngModel)]="title">
+<input type="text" placeholder="Description" [(ngModel)]="description">
+<button (click)="addNote()">Add Note</button>
+
+<hr>
+
+<p *ngIf="loading">Loading notes...</p>
+<p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<ul *ngIf="!loading && !errorMessage">
+  <li *ngFor="let note of notes">
+    <h3>{{ note.title }}</h3>
+    <p>{{ note.description }}</p>
+  </li>
+</ul>
+
+<div *ngIf="totalPages > 1">
+  <button (click)="prev()" [disabled]="pageNumber === 0">Prev</button>
+  <span>Page {{ pageNumber + 1 }} / {{ totalPages }}</span>
+  <button (click)="next()" [disabled]="pageNumber + 1 >= totalPages">Next</button>
+</div>
